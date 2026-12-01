@@ -1,46 +1,53 @@
-# Görev Listem
+# Minik Bir İsim
 
-GitHub Pages + Supabase ile çalışan, Türkçe ve klavyeyle kullanılabilen görev listesi.
-Görev ekleme, tamamlama, silme, filtreleme ve kalıcı kayıt içerir. Derleme gerektirmez.
+Kız ve erkek bebekler için Türkçe isimleri ve anlamlarını keşfetmeye yardımcı olan erişilebilir bir web sitesi.
 
-## Hızlı kurulum
+**Site:** https://purplecloudtr.github.io/gorev-listem/
 
-1. https://supabase.com/dashboard adresinde giriş yap. New project ile uygun bir ücretsiz organizasyonda `gorev-listem` projesini oluştur. Veritabanı parolasını kendin belirle ve güvenli bir yere kaydet; paylaşma. Projenin hazır olmasını bekle.
-2. SQL Editor → New query içinde `supabase.sql` dosyasındaki kodun tamamını yapıştır ve Run düğmesine bas.
-3. Authentication → Sign In / Providers içinde Anonymous Sign-Ins seçeneğini etkinleştir ve kaydet. Bu seçenek e-posta gerektirmeyen ayrı misafir oturumları sağlar. RLS her oturumun yalnızca kendi görevlerine erişmesine izin verir.
-4. Projenin Connect veya Settings → API Keys / Data API bölümünden Project URL ve Publishable key değerlerini al. Eski projelerde tarayıcı için `anon` anahtarı da kullanılabilir. **service_role veya sb_secret_ kullanma.**
-5. `index.html` dosyasında `const SUPABASE_URL = "";` ve `const SUPABASE_PUBLISHABLE_KEY = "";` satırlarının çift tırnakları arasına bu iki değeri yaz ve kaydet.
-6. https://github.com/new adresinde Public bir `gorev-listem` deposu oluştur. `index.html`, `supabase.sql` ve `README.md` dosyalarını deponun ana dizinine yükle. ZIP dosyasını yükleme; önce çıkart.
-7. GitHub deposunda Settings → Pages → Build and deployment → Source alanında **Deploy from a branch**, Branch alanında **main**, klasör olarak **/(root)** seçip Save düğmesine bas.
-8. Pages bölümünde verilen adresi aç. Yayın birkaç dakika sürebilir. Üstte **Buluta bağlı** yazısını gördüğünde görev ekle, sayfayı yenile ve görevin kaldığını kontrol et.
+## Özellikler
 
-## Deneme sürümü
+- Supabase'den okunan 12 isimlik başlangıç seçkisi.
+- Kız, erkek ve ortak kullanılan isim filtreleri; kız/erkek filtreleri ortak isimleri de içerir.
+- İsim veya anlam araması ve filtre sonuçlarından rastgele öneri.
+- Tarayıcıda kalıcı favoriler; kaynak bağlantıları.
+- Klavye ve ekran okuyucu için etiketli kontroller, canlı durum mesajları, mobil görünüm.
 
-İki Supabase değeri de boşsa sayfa açıkça **Deneme modu** gösterir. Görevler yalnızca o tarayıcının localStorage alanına yazılır. Bu mod Supabase bağlantısını doğrulamaz. Deneme verileri Supabase'e otomatik aktarılmaz.
+## Çalıştırma
 
-## Oturum davranışı
+Bu depodaki `index.html`, Supabase'deki `bebek-isimleri` projesine bağlıdır. GitHub Pages ana dalın kök dizininden yayımlar. Derleme veya npm kurulumu gerekmez. Supabase JavaScript istemcisi jsDelivr üzerinden yüklenir.
 
-Bu ilk sürüm misafir oturumu kullanır. Sayfa yenilenince aynı tarayıcıdaki oturum devam eder. Görevler başka cihazda veya gizli sekmede görünmez. Tarayıcının site verileri silinirse oturuma ve önceki görevlere erişim kaybolur. Cihazlar arası erişim için daha sonra e-posta ile giriş eklenebilir.
+İsimler `baby_names` tablosundan okunur. Anonim ziyaretçilere yalnızca okuma izni verilmiştir. İsim eklemek ya da anlam değiştirmek için Supabase Table Editor kullanılabilir; site yenilendiğinde güncel kayıtlar gelir.
 
-Supabase anonim girişleri için hız sınırlaması vardır; üretim ortamında CAPTCHA ve kötüye kullanım önlemleri ayrıca kurulmalıdır. Bu paket hızlı bir prototiptir.
+Favoriler yalnızca tarayıcının localStorage alanına yazılır; cihazlar arasında eşitlenmez. Siteyi kullananlardan hesap açmaları istenmez.
 
-## Kontrol
+## Başka bir Supabase projesine bağlamak
 
-- Görev ekle; sayfayı yenile; kayıt durmalı.
-- Tamamlandı olarak işaretle; Tamamlanan filtresinde görünmeli.
-- Görevi silmeyi iptal et; görev kalmalı. Silmeyi onayla; kayıt kaybolmalı.
-- Gizli sekmede aynı siteyi aç; diğer oturumun görevlerini görmemelisin.
-- Tab ile alanlara ve düğmelere erişebilmelisin. İşlem sonuçları ekran okuyucunun durum alanında duyurulur.
+1. Supabase'de proje oluştur.
+2. SQL Editor içinde `supabase.sql` dosyasını çalıştır. Tablo, başlangıç isimleri ve salt okuma izinleri oluşturulur. Mevcut isimlere ait anlamlar başlangıç verileriyle güncellenir.
+3. `index.html` içindeki `SUPABASE_URL` ve `SUPABASE_PUBLISHABLE_KEY` değerlerini kendi projenin URL ve publishable anahtarıyla değiştir.
+4. Dosyayı GitHub'a kaydet; Pages yayını tamamlanınca sayfayı yenile.
 
-## Resmî kaynaklar
+Publishable key tarayıcıda kullanılabilir. Gizli `service_role` veya `sb_secret_` anahtarı bu dosyaya konulmaz. İki bağlantı değeri de boş bırakılırsa sayfa açıkça **Örnek liste** gösterir. Bağlantı hatasında örnek veriye sessizce geçilmez.
 
-- https://supabase.com/docs/guides/auth/auth-anonymous
-- https://supabase.com/docs/guides/database/postgres/row-level-security
-- https://supabase.com/docs/guides/getting-started/api-keys
-- https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+## İsimlerin anlamları
+
+Anlamlar kaynakların kısa özetleridir. Sözcük adı olan isimlerde TDK Güncel Türkçe Sözlük temel anlamları; Ece, Berk ve Yağmur için bağlantılı isim/sözcük açıklamaları; Umut için İstanbul Üniversitesi açık erişim tezindeki sözlük karşılaştırması kullanılmıştır. Her isim kartında kaynak bağlantısı vardır. Başlangıç seçkisinin kategorileri kullanım çeşitliliğini bütünüyle temsil etmez. İsimlerden kişilik veya gelecek tahmini yapılmaz.
 
 ## Dosyalar
 
-- `index.html`: Sayfa, stiller ve uygulama kodu.
-- `supabase.sql`: Tablo, indeks ve kullanıcıya özel erişim kuralları.
-- `README.md`: Kurulum ve kontrol adımları.
+- `index.html`: Arayüz, stiller ve istemci kodu.
+- `supabase.sql`: Tablo, başlangıç isimleri ve salt okuma politikası.
+- `README.md`: Kurulum ve kullanım bilgileri.
+
+## Kontrol
+
+- `baby_names` tablosundan API ile 12 kayıt okundu; HTTP 200 alındı.
+- JavaScript söz dizimi ve HTML alan/etiket ilişkileri kontrol edildi.
+- Kız filtresi 8, erkek filtresi 7, ortak isimler filtresi 3 başlangıç kaydını kapsar.
+- `şair` araması Ozan sonucunu verir.
+
+## Resmî teknik kaynaklar
+
+- https://supabase.com/docs/guides/getting-started/api-keys
+- https://supabase.com/docs/guides/database/postgres/row-level-security
+- https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
