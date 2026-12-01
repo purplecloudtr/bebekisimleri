@@ -2,7 +2,7 @@
 
 Kız ve erkek bebekler için Türkçe isimleri ve anlamlarını keşfetmeye yardımcı olan erişilebilir bir web sitesi.
 
-**Site:** https://purplecloudtr.github.io/gorev-listem/
+**Site:** https://purplecloudtr.github.io/bebekisimleri/
 
 ## Özellikler
 
